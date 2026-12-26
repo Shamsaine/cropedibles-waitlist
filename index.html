@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cropedibles waitlist</title>
-<meta name="description" content="Cropedibles is an online marketplace for grains, spices, oils and snacks from independent food businesses in Nigeria. Join the waitlist.">
+<meta name="description" content="The Edible Shop by Cropedibles is an online marketplace for grains, spices, oils and snacks from independent food businesses in Nigeria. Join the waitlist to be among the first to shop.">
 <meta property="og:title" content="Join the Cropedibles waitlist">
 <meta property="og:description" content="Grains, spices, oils and snacks from independent food businesses in Nigeria. Be first in when we open.">
 <meta name="theme-color" content="#173d2d">
@@ -20,6 +20,7 @@
   <header>
     <a class="brand" href="#top"><img src="images/logo-light.png" alt="" width="52" height="49">Cropedibles</a>
     <nav aria-label="On this page">
+      <a href="#why">Why join</a>
       <a href="#shelves">What we’ll stock</a>
       <a href="#buyers">Buyers</a>
       <a href="#sellers">Sellers</a>
@@ -29,7 +30,11 @@
   <div class="opening">
     <div class="pitch">
       <h1>Be first to taste the harvest.</h1>
-      <p>Cropedibles is an online marketplace for grains, spices, oils and snacks from independent food businesses in Nigeria. Join the waitlist and we’ll email you when it opens.</p>
+      <p>The Edible Shop by Cropedibles is an online marketplace for grains, spices, oils and snacks from independent food businesses in Nigeria. We’re opening soon.</p>
+      <div class="actions">
+        <a class="button" href="#join" data-focus>Join the waitlist</a>
+        <a class="more" href="#shelves">See what we’ll stock</a>
+      </div>
     </div>
     <div class="pictures">
       <img class="arch" src="images/pantry.webp" alt="Bowls and bags of rice, garri, beans, maize, cashews and groundnuts on a kitchen counter" width="1358" height="768" fetchpriority="high">
@@ -39,42 +44,14 @@
 </div>
 
 <main>
-  <section class="card" id="join" aria-label="Join the waitlist">
-      <form id="waitlist-form" novalidate>
-        <fieldset>
-          <legend>I want to</legend>
-          <div class="roles">
-            <label><input type="radio" name="role" id="role-buy" value="buy" checked><span>Buy</span></label>
-            <label><input type="radio" name="role" id="role-sell" value="sell"><span>Sell</span></label>
-            <label><input type="radio" name="role" id="role-both" value="both"><span>Both</span></label>
-          </div>
-        </fieldset>
-        <div class="field">
-          <label for="name">Name</label>
-          <input id="name" name="name" autocomplete="name" maxlength="80" aria-describedby="name-error">
-          <small class="error" id="name-error" hidden>Enter your name.</small>
-        </div>
-        <div class="field">
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="email-error">
-          <small class="error" id="email-error" hidden>Enter a full email address, like ada@example.com.</small>
-        </div>
-        <div class="field wide" id="products-field" hidden>
-          <label for="products">What do you sell? (optional)</label>
-          <input id="products" name="products" maxlength="160" placeholder="Palm oil, millet, dried pepper">
-        </div>
-        <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-        <button type="submit">Join the waitlist</button>
-        <p class="note">It’s free. We only use your details <a href="#privacy">to run the waitlist</a>.</p>
-      </form>
-      <div id="done" class="done" tabindex="-1" hidden>
-        <div>
-          <h2>You’re on the list.</h2>
-          <p id="done-text"></p>
-        </div>
-        <button type="button" id="again" class="quiet">Add another person</button>
-      </div>
-      <p id="status" class="status" role="alert"></p>
+  <section class="card why" id="why">
+    <h2>Good food, with less running around</h2>
+    <div class="reasons">
+      <article><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13h22l-2-7H7z"/><path d="M7 13v13h18V13"/><path d="M13 26v-7h6v7"/></svg><h3>Food from real makers</h3><p>Every store belongs to an independent food business, and we review each seller before they open.</p></article>
+      <article><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13h24l-3 13H7z"/><path d="M10 13l5-8M22 13l-5-8"/><path d="M12.500 18v4M19.500 18v4"/></svg><h3>Staples in one basket</h3><p>Pick up grains, spices, oils and snacks from different sellers in the same shop.</p></article>
+      <article><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="8" width="24" height="17" rx="3"/><path d="M4 14h24M9 20h5"/></svg><h3>Pay the way you like</h3><p>Pay online when you order, or pay when your food reaches you.</p></article>
+      <article><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8h16v14H3zM19 13h6l4 5v4H19"/><circle cx="9" cy="23" r="2.500"/><circle cx="23" cy="23" r="2.500"/></svg><h3>Orders you can follow</h3><p>See where your order is, from the seller’s store to your door.</p></article>
+    </div>
   </section>
 
   <section class="shelves" id="shelves">
@@ -107,9 +84,9 @@
       <div>
         <h2>If you’re buying</h2>
         <ul>
-          <li>Shop many independent food businesses in one place.</li>
-          <li>Pay online or pay on delivery.</li>
-          <li>Follow your order from the seller to your door.</li>
+          <li>Save the products you love and find them again.</li>
+          <li>Read reviews from other buyers before you choose.</li>
+          <li>Ask for urgent delivery when you need it sooner.</li>
         </ul>
         <a class="button" href="#join" data-role="buy">Join as a buyer</a>
       </div>
@@ -128,17 +105,65 @@
     </article>
   </section>
 
-  <section class="table">
-    <img src="images/table.webp" alt="A family sharing jollof rice, greens and fried plantain" width="1942" height="809" loading="lazy">
-    <div>
-      <h2>There’s a place for you at the table.</h2>
-      <a class="button" href="#join" data-focus>Join the waitlist</a>
+  <section class="join" id="join">
+    <div class="table">
+      <img src="images/table.webp" alt="A family sharing jollof rice, greens and fried plantain" width="1942" height="809" loading="lazy">
+      <div>
+        <h2>Be among the first to shop when we launch.</h2>
+        <p>Everyone on the waitlist gets an email when the doors open. Sellers will hear how to open a store.</p>
+      </div>
+    </div>
+    <div class="card signup">
+      <form id="waitlist-form" novalidate>
+        <fieldset>
+          <legend>I want to</legend>
+          <div class="roles">
+            <label><input type="radio" name="role" id="role-buy" value="buy" checked><span>Buy</span></label>
+            <label><input type="radio" name="role" id="role-sell" value="sell"><span>Sell</span></label>
+            <label><input type="radio" name="role" id="role-both" value="both"><span>Both</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" autocomplete="name" maxlength="80" aria-describedby="name-error">
+          <small class="error" id="name-error" hidden>Enter your name.</small>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="email-error">
+          <small class="error" id="email-error" hidden>Enter a full email address, like ada@example.com.</small>
+        </div>
+        <div class="field phone">
+          <label for="phone">Phone (optional)</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="24" aria-describedby="phone-error">
+          <small class="error" id="phone-error" hidden>Enter a phone number like 0803 123 4567, or leave this empty.</small>
+        </div>
+        <div class="field" id="products-field" hidden>
+          <label for="products">What do you sell? (optional)</label>
+          <input id="products" name="products" maxlength="160" placeholder="Palm oil, millet, dried pepper">
+        </div>
+        <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+        <button type="submit">Join the waitlist</button>
+        <p class="note">It’s free. We only use your details <a href="#privacy">to run the waitlist</a>.</p>
+      </form>
+      <div id="done" class="done" tabindex="-1" hidden>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M19 33l9 9 18-20"/></svg>
+        <div>
+          <h2 id="done-title">You’re on the list.</h2>
+          <p id="done-text"></p>
+          <div class="actions">
+            <a class="button" href="https://www.instagram.com/cropedibles">Follow us on Instagram</a>
+            <button type="button" id="again" class="quiet">Add another person</button>
+          </div>
+        </div>
+      </div>
+      <p id="status" class="status" role="alert"></p>
     </div>
   </section>
 
   <section class="privacy" id="privacy">
     <h2>What we do with your details</h2>
-    <p>We keep your name, email address, whether you want to buy or sell and, if you tell us, what you sell. We use them to contact you about the Cropedibles launch, and we don’t sell them. To see, correct or delete your details, email <a href="mailto:edibleshopp@gmail.com">edibleshopp@gmail.com</a>.</p>
+    <p>We keep your name, email address, phone number if you give it, whether you want to buy or sell and, if you tell us, what you sell. We use them to contact you about the Cropedibles launch, and we don’t sell them. To see, correct or delete your details, email <a href="mailto:edibleshopp@gmail.com">edibleshopp@gmail.com</a>.</p>
   </section>
 </main>
 

@@ -30,9 +30,16 @@
   };
   const nameOk = () => check('name', $('name').value.trim() !== '');
   const emailOk = () => check('email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim()));
+  const phoneOk = () => {
+    const phone = $('phone').value.trim();
+    const digits = phone.replace(/\D/g, '').length;
+    return check('phone', phone === '' || (/^\+?[\d\s().-]+$/.test(phone) && digits >= 7 && digits <= 15));
+  };
   // Once a field has been marked wrong, clear the message as soon as it is fixed.
   $('name').addEventListener('input', () => { if (!$('name-error').hidden) nameOk(); });
   $('email').addEventListener('input', () => { if (!$('email-error').hidden) emailOk(); });
+
+  $('phone').addEventListener('input', () => { if (!$('phone-error').hidden) phoneOk(); });
 
   function reset() {
     $('done').hidden = true;
@@ -55,12 +62,13 @@
   form.addEventListener('submit', async event => {
     event.preventDefault();
     $('status').textContent = '';
-    const valid = [nameOk(), emailOk()];
-    if (valid.includes(false)) { $(valid[0] ? 'email' : 'name').focus(); return; }
+    const valid = [nameOk(), emailOk(), phoneOk()];
+    if (valid.includes(false)) { $(['name', 'email', 'phone'][valid.indexOf(false)]).focus(); return; }
 
     const entry = {
       name: $('name').value.trim(),
       email: $('email').value.trim().toLowerCase(),
+      phone: $('phone').value.trim(),
       role: role(),
       products: role() === 'buy' ? '' : $('products').value.trim(),
       website: $('website').value,
@@ -74,14 +82,16 @@
     button.textContent = 'Joining…';
     try {
       if (!settings.preview) await save(entry);
-      $('done-text').textContent = settings.preview
-        ? 'This is a preview, so nothing was saved. On the live page we’ll write to ' + entry.email + ' when Cropedibles opens.'
-        : 'We’ll write to ' + entry.email + ' when Cropedibles opens.';
+      const first = entry.role === 'sell' ? 'open a store' : entry.role === 'both' ? 'shop and sell' : 'shop';
+      $('done-title').textContent = 'You’re on the list, ' + entry.name.split(/\s+/)[0] + '.';
+      $('done-text').textContent = (settings.preview ? 'This is a preview, so nothing was saved. On the live page, we’ll' : 'We’ll')
+        + ' email ' + entry.email + ' when The Edible Shop opens, so you can be among the first to ' + first + '.';
       form.reset();
       showProducts();
       form.hidden = true;
       $('done').hidden = false;
-      $('done').focus();
+      $('done').focus({ preventScroll: true });
+      $('done').scrollIntoView({ block: 'center' });
     } catch {
       $('status').textContent = 'We couldn’t save that. Check your connection and try again.';
     } finally {

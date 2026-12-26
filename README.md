@@ -14,7 +14,7 @@ Run `python3 -m http.server 8080` in this folder and open http://localhost:8080.
 4. Copy the web app URL, which ends in `/exec`, into `endpoint` in `config.js`.
 5. Submit the form once and check the new **Waitlist** tab in the Sheet.
 
-Until `endpoint` is set, the form tells visitors that sign-ups aren't open yet. It only confirms a sign-up once Google has saved it. Signing up twice with the same email keeps the first row.
+Until `endpoint` is set, the form tells visitors that sign-ups aren't open yet. It only confirms a sign-up once Google has saved it. The page shows a confirmation, but does not send an email. Signing up twice with the same email keeps the first row.
 
 If you change the script later, use **Deploy > Manage deployments > Edit > New version** so the URL stays the same.
 

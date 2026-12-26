@@ -1,7 +1,7 @@
 // Saves Cropedibles waitlist sign-ups to the Google Sheet this script belongs to.
 // Setup steps are in README.md.
 const SHEET = 'Waitlist';
-const HEADINGS = ['Joined', 'Name', 'Email', 'Wants to', 'Sells'];
+const HEADINGS = ['Joined', 'Name', 'Email', 'Phone', 'Wants to', 'Sells'];
 const ROLES = { buy: 'Buy', sell: 'Sell', both: 'Both' };
 
 function doPost(e) {
@@ -16,6 +16,7 @@ function doPost(e) {
 
   const name = clean(entry.name, 80);
   const email = clean(entry.email, 254).toLowerCase();
+  const phone = clean(entry.phone, 24);
   const products = clean(entry.products, 160);
   const role = Object.prototype.hasOwnProperty.call(ROLES, entry.role) ? ROLES[entry.role] : '';
   if (!name || !role || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
@@ -34,9 +35,10 @@ function doPost(e) {
     }
     const rows = sheet.getLastRow() - 1;
     const emails = rows > 0 ? sheet.getRange(2, 3, rows, 1).getValues().map(row => String(row[0])) : [];
+    // The phone number is always stored as text, so a leading 0 is kept.
     // Someone who signs up twice gets the same answer and no second row.
     if (!emails.includes(asText(email)) && !emails.includes(email)) {
-      sheet.appendRow([new Date(), asText(name), asText(email), role, asText(products)]);
+      sheet.appendRow([new Date(), asText(name), asText(email), phone && "'" + phone, role, asText(products)]);
       SpreadsheetApp.flush();
     }
     return reply({ ok: true });
