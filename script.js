@@ -1,5 +1,5 @@
 // The same email and phone rules are in scripts/google-sheets.gs. Change them in both places.
-const EMAIL = /^(?=[^@]{1,64}@)[a-z0-9!#$%&'*+/=?^_`{|}~-]+(\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/;
+const EMAIL = /^(?=[^@]{1,64}@)[a-z0-9_%+'-]+(\.[a-z0-9_%+'-]+)*@([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/;
 
 // Returns the number in international form, or '' if it isn't a valid phone number.
 function phoneNumber(value) {

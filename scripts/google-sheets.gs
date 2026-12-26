@@ -5,7 +5,7 @@ const HEADINGS = ['Joined', 'Name', 'Email', 'Phone', 'Wants to', 'Sells', 'Welc
 const ROLES = { buy: 'Buy', sell: 'Sell', both: 'Both' };
 
 // The same email and phone rules are in script.js. Change them in both places.
-const EMAIL = /^(?=[^@]{1,64}@)[a-z0-9!#$%&'*+/=?^_`{|}~-]+(\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/;
+const EMAIL = /^(?=[^@]{1,64}@)[a-z0-9_%+'-]+(\.[a-z0-9_%+'-]+)*@([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/;
 
 const SHOP = 'The Edible Shop';
 const REPLY_TO = 'edibleshopp@gmail.com';
