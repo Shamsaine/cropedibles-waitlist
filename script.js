@@ -19,6 +19,10 @@
     });
   }
 
+  for (const link of document.querySelectorAll('[data-focus]')) {
+    link.addEventListener('click', () => { reset(); $('name').focus({ preventScroll: true }); });
+  }
+
   const check = (id, ok) => {
     $(id).setAttribute('aria-invalid', String(!ok));
     $(id + '-error').hidden = ok;

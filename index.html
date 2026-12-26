@@ -11,19 +11,35 @@
 <link rel="icon" type="image/png" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..600,100&family=Manrope:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body id="top">
 
-<header class="hero">
-  <div class="panel">
-    <a class="brand" href="#join"><img src="images/logo-light.png" alt="" width="52" height="49">Cropedibles</a>
-
-    <div class="pitch" id="join">
+<div class="hero">
+  <header>
+    <a class="brand" href="#top"><img src="images/logo-light.png" alt="" width="52" height="49">Cropedibles</a>
+    <nav aria-label="On this page">
+      <a href="#shelves">What we’ll stock</a>
+      <a href="#buyers">Buyers</a>
+      <a href="#sellers">Sellers</a>
+    </nav>
+    <a class="button small" href="#join" data-focus>Join the waitlist</a>
+  </header>
+  <div class="opening">
+    <div class="pitch">
       <h1>Be first to taste the harvest.</h1>
       <p>Cropedibles is an online marketplace for grains, spices, oils and snacks from independent food businesses in Nigeria. Join the waitlist and we’ll email you when it opens.</p>
+    </div>
+    <div class="pictures">
+      <img class="arch" src="images/pantry.webp" alt="Bowls and bags of rice, garri, beans, maize, cashews and groundnuts on a kitchen counter" width="1358" height="768" fetchpriority="high">
+      <img class="inset" src="images/cashews.webp" alt="A bowl of roasted cashews" width="1376" height="768">
+    </div>
+  </div>
+</div>
 
+<main>
+  <section class="card" id="join" aria-label="Join the waitlist">
       <form id="waitlist-form" novalidate>
         <fieldset>
           <legend>I want to</legend>
@@ -43,7 +59,7 @@
           <input id="email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="email-error">
           <small class="error" id="email-error" hidden>Enter a full email address, like ada@example.com.</small>
         </div>
-        <div class="field" id="products-field" hidden>
+        <div class="field wide" id="products-field" hidden>
           <label for="products">What do you sell? (optional)</label>
           <input id="products" name="products" maxlength="160" placeholder="Palm oil, millet, dried pepper">
         </div>
@@ -52,49 +68,72 @@
         <p class="note">It’s free. We only use your details <a href="#privacy">to run the waitlist</a>.</p>
       </form>
       <div id="done" class="done" tabindex="-1" hidden>
-        <h2>You’re on the list.</h2>
-        <p id="done-text"></p>
+        <div>
+          <h2>You’re on the list.</h2>
+          <p id="done-text"></p>
+        </div>
         <button type="button" id="again" class="quiet">Add another person</button>
       </div>
       <p id="status" class="status" role="alert"></p>
-    </div>
-  </div>
-  <img class="photo" src="images/pantry.webp" alt="Bowls and bags of rice, garri, beans, maize, cashews and groundnuts on a kitchen counter" width="1358" height="768" fetchpriority="high">
-</header>
+  </section>
 
-<main>
-  <section class="shelf">
-    <img src="images/cashews.webp" alt="A bowl of roasted cashews beside a bowl of sorghum flour" width="1376" height="768" loading="lazy">
-    <div>
-      <h2>What’s going on the shelves</h2>
-      <dl>
-        <div><dt>Grains</dt><dd>Rice, beans, maize and millet for the week’s cooking.</dd></div>
-        <div><dt>Spices</dt><dd>Peppers and seasonings, whole or ground.</dd></div>
-        <div><dt>Oils</dt><dd>Everyday cooking oils from small producers.</dd></div>
-        <div><dt>Snacks</dt><dd>Cashews, groundnuts and other treats.</dd></div>
-      </dl>
+  <section class="shelves" id="shelves">
+    <h2>What’s going on the shelves</h2>
+    <div class="tiles">
+      <article class="grains"><img src="images/grains.webp" alt="" width="880" height="620" loading="lazy"><div><h3>Grains</h3><p>Rice, beans, maize and millet for the week’s cooking.</p></div></article>
+      <article class="spices"><img src="images/spices.webp" alt="" width="508" height="468" loading="lazy"><div><h3>Spices</h3><p>Peppers and seasonings, whole or ground.</p></div></article>
+      <article class="oils">
+        <svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="pour" x1="0" x2="1"><stop offset="0" stop-color="#f08a35"/><stop offset=".45" stop-color="#ffc27a"/><stop offset="1" stop-color="#cf5a14"/></linearGradient>
+            <linearGradient id="pool" y1="0" y2="1" x2="0"><stop offset="0" stop-color="#e8742a"/><stop offset="1" stop-color="#a03a0a"/></linearGradient>
+            <radialGradient id="ring"><stop offset="0" stop-color="#ffd09a"/><stop offset="1" stop-color="#e8742a" stop-opacity="0"/></radialGradient>
+          </defs>
+          <path d="M0 214C70 196 128 222 200 214s140-18 200 0v206H0z" fill="url(#pool)"/>
+          <ellipse cx="236" cy="226" rx="128" ry="26" fill="url(#ring)"/>
+          <path d="M214 0h44c0 70-9 120-7 170 1 26 16 44 42 54H180c26-10 40-28 41-54 2-50-7-100-7-170z" fill="url(#pour)"/>
+          <path d="M226 0h7c0 72-6 122-5 174 0 14-5 26-12 36 2-12 5-24 5-38 1-50 5-102 5-172z" fill="#fff" opacity=".55"/>
+          <g fill="none" stroke="#ffd3a3" stroke-opacity=".6" stroke-width="2"><ellipse cx="236" cy="230" rx="92" ry="15"/><ellipse cx="236" cy="234" rx="150" ry="25" stroke-opacity=".3"/></g>
+          <circle cx="306" cy="176" r="7" fill="#f59a4c"/><circle cx="168" cy="188" r="5" fill="#f59a4c"/><circle cx="322" cy="150" r="3.5" fill="#ffbd80"/>
+        </svg>
+        <div><h3>Oils</h3><p>Everyday cooking oils from small producers.</p></div></article>
+      <article class="snacks"><img src="images/cashews.webp" alt="" width="1376" height="768" loading="lazy"><div><h3>Snacks</h3><p>Cashews, groundnuts and other treats.</p></div></article>
     </div>
   </section>
 
   <section class="sides">
-    <article class="buy">
-      <h2>If you’re buying</h2>
-      <ul>
-        <li>Shop many independent food businesses in one place.</li>
-        <li>Pay online or pay on delivery.</li>
-        <li>Follow your order from the seller to your door.</li>
-      </ul>
-      <a class="button" href="#join" data-role="buy">Join as a buyer</a>
+    <article id="buyers">
+      <img src="images/delivery.webp" alt="A woman at home receiving a box of fresh food and groceries" width="1025" height="777" loading="lazy">
+      <div>
+        <h2>If you’re buying</h2>
+        <ul>
+          <li>Shop many independent food businesses in one place.</li>
+          <li>Pay online or pay on delivery.</li>
+          <li>Follow your order from the seller to your door.</li>
+        </ul>
+        <a class="button" href="#join" data-role="buy">Join as a buyer</a>
+      </div>
     </article>
-    <article class="sell">
-      <h2>If you’re selling</h2>
-      <ul>
-        <li>Open your own store page with photos and your story.</li>
-        <li>List products, set your prices and manage stock.</li>
-        <li>Every seller is reviewed before their store goes live.</li>
-      </ul>
-      <a class="button" href="#join" data-role="sell">Join as a seller</a>
+    <article id="sellers">
+      <img src="images/pouches.webp" alt="Beans, maize and rice packed in clear-fronted paper pouches" width="968" height="560" loading="lazy">
+      <div>
+        <h2>If you’re selling</h2>
+        <ul>
+          <li>Open your own store page with photos and your story.</li>
+          <li>List products, set your prices and manage stock.</li>
+          <li>Every seller is reviewed before their store goes live.</li>
+        </ul>
+        <a class="button light" href="#join" data-role="sell">Join as a seller</a>
+      </div>
     </article>
+  </section>
+
+  <section class="table">
+    <img src="images/table.webp" alt="A family sharing jollof rice, greens and fried plantain" width="1942" height="809" loading="lazy">
+    <div>
+      <h2>There’s a place for you at the table.</h2>
+      <a class="button" href="#join" data-focus>Join the waitlist</a>
+    </div>
   </section>
 
   <section class="privacy" id="privacy">
@@ -104,7 +143,7 @@
 </main>
 
 <footer>
-  <a class="brand" href="#join"><img src="images/logo-light.png" alt="" width="52" height="49">Cropedibles</a>
+  <a class="brand" href="#top"><img src="images/logo-light.png" alt="" width="52" height="49">Cropedibles</a>
   <nav aria-label="Contact and social media">
     <a href="mailto:edibleshopp@gmail.com">edibleshopp@gmail.com</a>
     <a href="https://www.instagram.com/cropedibles">Instagram</a>
