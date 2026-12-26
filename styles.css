@@ -142,10 +142,10 @@ footer svg.line { fill: none; stroke: currentColor; stroke-width: 2; stroke-line
 .icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: rgba(250, 246, 236, .1); transition: background .25s, color .25s, transform .25s; }
 .icon:hover { background: var(--cream); color: var(--green-deep); transform: translateY(-2px); }
 .legal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 24px; width: 100%; margin-top: 12px; padding-top: 28px; border-top: 1px solid rgba(250, 246, 236, .18); font-size: .9063rem; color: #c3d0c4; }
-.badge { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px 0 16px; border: 1px solid rgba(250, 246, 236, .3); border-radius: 99px; text-decoration: none; transition: background .25s, border-color .25s; }
-.badge:hover { background: rgba(250, 246, 236, .1); border-color: var(--cream); }
-.badge svg { color: #f0874f; }
-.badge strong { color: var(--cream); font-weight: 700; }
+.badge { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 13px 0 10px; border: 1px solid rgba(250, 246, 236, .14); border-radius: 99px; font-size: .8125rem; color: #9fb0a3; text-decoration: none; transition: color .25s, border-color .25s; }
+.badge:hover { color: var(--cream); border-color: rgba(250, 246, 236, .4); }
+.badge svg { width: 14px; height: 14px; opacity: .8; }
+.badge strong { font-weight: 600; }
 
 @media (prefers-reduced-motion: no-preference) {
   .pitch, .arch, .inset { animation: rise .9s cubic-bezier(.2, .7, .2, 1) backwards; }
