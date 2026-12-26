@@ -17,9 +17,14 @@ Run `python3 -m http.server 8080` in this folder and open http://localhost:8080.
 
 The script uses a tab called `theedibleshop_waitlist` and creates it if it isn't there. If you made the tab yourself, leave it empty so the script can add its own headings.
 
-Until `endpoint` is set, the form tells visitors that sign-ups aren't open yet. It only confirms a sign-up once Google has saved it. Signing up twice with the same email keeps the first row and sends no second email.
+Until `endpoint` is set, the form tells visitors that sign-ups aren't open yet. It only confirms a sign-up once Google has saved it. The page and the script both check the details:
 
-If you change the script later, use **Deploy > Manage deployments > Edit > New version** so the URL stays the same.
+- **Email:** must be a complete address, and the script checks that the part after the @ can receive email. The page also catches common slips such as gmial.com. No check can prove that the inbox itself belongs to the person.
+- **Phone:** optional. Nigerian mobile numbers work with 0 or +234 in front. Other countries need + and the country code. All numbers are saved in international form, like +2348031234567.
+
+Signing up twice with the same email keeps the first row and sends no second email.
+
+If you change the script later, use **Deploy > Manage deployments > Edit > New version** so the URL stays the same. If the change needs new permissions, run **sendTestEmail** first and allow them.
 
 ### Welcome email
 

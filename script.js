@@ -1,3 +1,24 @@
+// The same email and phone rules are in scripts/google-sheets.gs. Change them in both places.
+const EMAIL = /^(?=[^@]{1,64}@)[a-z0-9!#$%&'*+/=?^_`{|}~-]+(\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/;
+
+// Returns the number in international form, or '' if it isn't a valid phone number.
+function phoneNumber(value) {
+  const number = value.replace(/[\s().-]/g, '').replace(/^00/, '+');
+  if (/(\d)\1{7}/.test(number)) return '';
+  const nigerian = number.match(/^(?:\+?234)?0?([789][01]\d{8})$/);
+  if (nigerian) return '+234' + nigerian[1];
+  return /^\+(?!234)[1-9]\d{7,14}$/.test(number) ? number : '';
+}
+
+// Common slips in email domains, and what the person most likely meant.
+const TYPOS = {
+  'gmail.com': ['gmial.com', 'gmai.com', 'gmal.com', 'gmil.com', 'gamil.com', 'gnail.com', 'gmaill.com', 'gmail.con', 'gmail.co', 'gmail.cm', 'gmail.om', 'gmail.comm', 'gmail.ng'],
+  'yahoo.com': ['yaho.com', 'yahooo.com', 'yhaoo.com', 'yahoo.con', 'yahoo.co', 'yahoo.cm'],
+  'hotmail.com': ['hotmial.com', 'hotmal.com', 'hotmai.com', 'hotmail.con', 'hotmail.co'],
+  'outlook.com': ['outlok.com', 'outllok.com', 'outlook.con', 'outlook.co'],
+  'icloud.com': ['iclod.com', 'icloud.con', 'icloud.co'],
+};
+
 {
   const settings = window.WAITLIST || {};
   const $ = id => document.getElementById(id);
@@ -25,17 +46,24 @@
     link.addEventListener('click', () => { reset(); $('name').focus({ preventScroll: true }); });
   }
 
-  const check = (id, ok) => {
+  const messages = { email: $('email-error').textContent, phone: $('phone-error').textContent };
+  const check = (id, ok, message = messages[id]) => {
     $(id).setAttribute('aria-invalid', String(!ok));
+    if (message) $(id + '-error').textContent = message;
     $(id + '-error').hidden = ok;
     return ok;
   };
   const nameOk = () => check('name', $('name').value.trim() !== '');
-  const emailOk = () => check('email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim()));
+  const emailOk = () => {
+    const email = $('email').value.trim().toLowerCase();
+    const [user, domain] = email.split('@');
+    const meant = Object.keys(TYPOS).find(right => TYPOS[right].includes(domain));
+    if (meant) return check('email', false, 'Did you mean ' + user + '@' + meant + '?');
+    return check('email', EMAIL.test(email));
+  };
   const phoneOk = () => {
     const phone = $('phone').value.trim();
-    const digits = phone.replace(/\D/g, '').length;
-    return check('phone', phone === '' || (/^\+?[\d\s().-]+$/.test(phone) && digits >= 7 && digits <= 15));
+    return check('phone', phone === '' || phoneNumber(phone) !== '');
   };
   // Once a field has been marked wrong, clear the message as soon as it is fixed.
   $('name').addEventListener('input', () => { if (!$('name-error').hidden) nameOk(); });
@@ -58,7 +86,7 @@
       signal: AbortSignal.timeout(20000),
     });
     const result = await response.json();
-    if (!result.ok) throw new Error(result.error || 'Not saved');
+    if (!result.ok) throw Object.assign(new Error(result.error || 'Not saved'), { field: result.field });
     return Boolean(result.emailed);
   }
 
@@ -71,7 +99,7 @@
     const entry = {
       name: $('name').value.trim(),
       email: $('email').value.trim().toLowerCase(),
-      phone: $('phone').value.trim(),
+      phone: phoneNumber($('phone').value),
       role: role(),
       products: role() === 'buy' ? '' : $('products').value.trim(),
       website: $('website').value,
@@ -96,8 +124,13 @@
       $('done').hidden = false;
       $('done').focus({ preventScroll: true });
       $('done').scrollIntoView({ block: 'center' });
-    } catch {
-      $('status').textContent = 'We couldn’t save that. Check your connection and try again.';
+    } catch (error) {
+      if (error.field === 'email' || error.field === 'phone') {
+        check(error.field, false, error.field === 'email' ? 'We couldn’t find ' + entry.email.split('@')[1] + '. Check the part after the @.' : undefined);
+        $(error.field).focus();
+      } else {
+        $('status').textContent = 'We couldn’t save that. Check your connection and try again.';
+      }
     } finally {
       button.disabled = false;
       button.textContent = 'Join the waitlist';

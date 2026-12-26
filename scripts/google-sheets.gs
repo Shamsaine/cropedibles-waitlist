@@ -4,6 +4,9 @@ const SHEET = 'theedibleshop_waitlist'; // The tab at the bottom of the Sheet. I
 const HEADINGS = ['Joined', 'Name', 'Email', 'Phone', 'Wants to', 'Sells', 'Welcome email'];
 const ROLES = { buy: 'Buy', sell: 'Sell', both: 'Both' };
 
+// The same email and phone rules are in script.js. Change them in both places.
+const EMAIL = /^(?=[^@]{1,64}@)[a-z0-9!#$%&'*+/=?^_`{|}~-]+(\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/;
+
 const SHOP = 'The Edible Shop';
 const REPLY_TO = 'edibleshopp@gmail.com';
 const INSTAGRAM = 'https://www.instagram.com/cropedibles';
@@ -20,11 +23,14 @@ function doPost(e) {
 
   const name = clean(entry.name, 80);
   const email = clean(entry.email, 254).toLowerCase();
-  const phone = clean(entry.phone, 24);
+  const phoneTyped = clean(entry.phone, 24);
+  const phone = phoneNumber(phoneTyped);
   const products = clean(entry.products, 160);
   const role = Object.prototype.hasOwnProperty.call(ROLES, entry.role) ? ROLES[entry.role] : '';
-  if (!name || !role || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/.test(email)) {
-    return reply({ ok: false, error: 'Missing or invalid details' });
+  if (!name || !role) return reply({ ok: false, error: 'Missing or invalid details' });
+  if (phoneTyped && !phone) return reply({ ok: false, field: 'phone', error: 'Invalid phone number' });
+  if (!EMAIL.test(email) || !acceptsMail(email.split('@')[1])) {
+    return reply({ ok: false, field: 'email', error: 'Invalid email address' });
   }
 
   let sheet;
@@ -40,7 +46,7 @@ function doPost(e) {
     if (found !== -1) {
       return reply({ ok: true, emailed: sheet.getRange(found + 2, 7).getValue() === 'Sent' });
     }
-    // The phone number is always stored as text, so a leading 0 is kept.
+    // The phone number is always stored as text, so the + is kept.
     sheet.appendRow([new Date(), asText(name), asText(email), phone && "'" + phone, role, asText(products), 'Not sent']);
     row = sheet.getLastRow();
     SpreadsheetApp.flush();
@@ -132,6 +138,35 @@ function sendWelcome(name, email, role) {
       '<tr><td style="padding:18px 32px 26px;border-top:1px solid #e4dccb;font-size:13px;line-height:1.5;color:#4d5a53">' + notYou + '</td></tr>' +
       '</table></div>',
   });
+}
+
+// Returns the number in international form, or '' if it isn't a valid phone number.
+function phoneNumber(value) {
+  const number = value.replace(/[\s().-]/g, '').replace(/^00/, '+');
+  if (/(\d)\1{7}/.test(number)) return '';
+  const nigerian = number.match(/^(?:\+?234)?0?([789][01]\d{8})$/);
+  if (nigerian) return '+234' + nigerian[1];
+  return /^\+(?!234)[1-9]\d{7,14}$/.test(number) ? number : '';
+}
+
+// Asks Google's public DNS whether the part after the @ can receive email. Only that part is sent.
+function acceptsMail(domain) {
+  try {
+    const mail = lookUp(domain, 'MX');
+    if (mail.Status === 3) return false; // The domain doesn't exist.
+    if (mail.Status !== 0) return true;
+    const servers = (mail.Answer || []).filter(answer => answer.type === 15);
+    if (servers.length) return servers.some(answer => !/^\d+ \.$/.test(answer.data));
+    const site = lookUp(domain, 'A'); // Without a mail server, email goes to the domain's own address.
+    return site.Status !== 0 || (site.Answer || []).some(answer => answer.type === 1);
+  } catch (error) {
+    console.error(error);
+    return true; // Don't turn people away because the lookup itself failed.
+  }
+}
+
+function lookUp(domain, type) {
+  return JSON.parse(UrlFetchApp.fetch('https://dns.google/resolve?name=' + encodeURIComponent(domain) + '&type=' + type).getContentText());
 }
 
 function clean(value, max) {
