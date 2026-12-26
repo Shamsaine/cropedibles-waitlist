@@ -135,8 +135,17 @@ form button { margin-top: 29px; }
 .privacy p { color: var(--soft); }
 
 footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 52px var(--gutter); border-radius: var(--sheet) var(--sheet) 0 0; background: var(--green-deep); color: var(--cream); }
-footer nav { display: flex; flex-wrap: wrap; gap: 4px 26px; font-size: .9688rem; }
-footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
+footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+footer svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
+footer svg.line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mail { display: inline-flex; align-items: center; min-height: 46px; margin-right: 14px; }
+.icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: rgba(250, 246, 236, .1); transition: background .25s, color .25s, transform .25s; }
+.icon:hover { background: var(--cream); color: var(--green-deep); transform: translateY(-2px); }
+.legal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 24px; width: 100%; margin-top: 12px; padding-top: 28px; border-top: 1px solid rgba(250, 246, 236, .18); font-size: .9063rem; color: #c3d0c4; }
+.badge { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px 0 16px; border: 1px solid rgba(250, 246, 236, .3); border-radius: 99px; text-decoration: none; transition: background .25s, border-color .25s; }
+.badge:hover { background: rgba(250, 246, 236, .1); border-color: var(--cream); }
+.badge svg { color: #f0874f; }
+.badge strong { color: var(--cream); font-weight: 700; }
 
 @media (prefers-reduced-motion: no-preference) {
   .pitch, .arch, .inset { animation: rise .9s cubic-bezier(.2, .7, .2, 1) backwards; }
@@ -179,6 +188,9 @@ footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
   .table img { height: clamp(290px, 48vw, 360px); object-position: 78% 20%; }
   .table div { position: static; width: auto; padding: 44px var(--gutter) 0; gap: 14px; }
   .table { display: flex; flex-direction: column-reverse; gap: 34px; }
+}
+@media (max-width: 480px) {
+  .mail { width: 100%; margin: 0; }
 }
 @media (max-width: 420px) {
   form { grid-template-columns: minmax(0, 1fr); }

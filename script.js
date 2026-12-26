@@ -4,6 +4,8 @@
   const form = $('waitlist-form');
   const button = form.querySelector('button[type=submit]');
 
+  $('year').textContent = new Date().getFullYear();
+
   const role = () => form.elements.role.value;
   const showProducts = () => { $('products-field').hidden = role() === 'buy'; };
   form.addEventListener('change', showProducts);
