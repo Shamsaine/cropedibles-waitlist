@@ -59,6 +59,7 @@
     });
     const result = await response.json();
     if (!result.ok) throw new Error(result.error || 'Not saved');
+    return Boolean(result.emailed);
   }
 
   form.addEventListener('submit', async event => {
@@ -83,11 +84,12 @@
     button.disabled = true;
     button.textContent = 'Joining…';
     try {
-      if (!settings.preview) await save(entry);
+      const emailed = settings.preview ? false : await save(entry);
       const first = entry.role === 'sell' ? 'open a store' : entry.role === 'both' ? 'shop and sell' : 'shop';
       $('done-title').textContent = 'You’re on the list, ' + entry.name.split(/\s+/)[0] + '.';
       $('done-text').textContent = (settings.preview ? 'This is a preview, so nothing was saved. On the live page, we’ll' : 'We’ll')
-        + ' email ' + entry.email + ' when The Edible Shop opens, so you can be among the first to ' + first + '.';
+        + ' email ' + entry.email + ' when The Edible Shop opens, so you can be among the first to ' + first + '.'
+        + (emailed ? ' We’ve sent you a welcome email too. If you can’t see it, check your spam folder.' : '');
       form.reset();
       showProducts();
       form.hidden = true;
