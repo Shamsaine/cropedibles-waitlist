@@ -99,4 +99,25 @@
       button.textContent = 'Join the waitlist';
     }
   });
+
+  // Ease sections in on scroll. Anything already on screen stays put, and nothing is hidden without this script.
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const arrivals = new IntersectionObserver(entries => {
+      entries.filter(entry => entry.isIntersecting).forEach((entry, i) => {
+        const el = entry.target;
+        arrivals.unobserve(el);
+        el.style.setProperty('--delay', i * 0.09 + 's');
+        el.classList.add('arriving');
+        el.classList.remove('waiting');
+        // Hand the element back to its own hover styles once it has arrived.
+        setTimeout(() => el.classList.remove('arriving'), 1000 + i * 90);
+      });
+    }, { rootMargin: '0px 0px -4% 0px' });
+    const parts = '.why h2, .reasons article, .shelves h2, .tiles article, .sides article, .table > div, .signup, .privacy > *';
+    for (const el of document.querySelectorAll(parts)) {
+      if (el.getBoundingClientRect().top < innerHeight) continue;
+      el.classList.add('waiting');
+      arrivals.observe(el);
+    }
+  }
 }

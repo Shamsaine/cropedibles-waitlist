@@ -13,6 +13,8 @@
   --display: "Fraunces", Georgia, serif;
   --gutter: max(20px, 5vw, calc((100vw - 1240px) / 2));
   --radius: 28px;
+  --space: clamp(76px, 8.5vw, 124px); /* above and below every section */
+  --sheet: clamp(32px, 4vw, 56px); /* rounded edge where one section slides over the last */
   --lift: 0 2px 4px rgba(12, 36, 25, .05), 0 12px 24px rgba(12, 36, 25, .08), 0 36px 72px rgba(12, 36, 25, .16);
 }
 * { box-sizing: border-box; min-width: 0; }
@@ -39,7 +41,7 @@ button:disabled { opacity: .7; cursor: wait; }
 button.quiet { background: var(--leaf); color: var(--green); box-shadow: none; }
 
 /* First screen */
-.hero { padding: 26px var(--gutter) 150px; color: var(--cream); background: radial-gradient(60% 80% at 78% 30%, #2f6549 0, rgba(47, 101, 73, 0) 100%), linear-gradient(160deg, var(--green), var(--green-deep)); }
+.hero { padding: 26px var(--gutter) calc(96px + var(--sheet)); border-radius: 0 0 var(--sheet) var(--sheet); color: var(--cream); background: radial-gradient(60% 80% at 78% 30%, #2f6549 0, rgba(47, 101, 73, 0) 100%), linear-gradient(160deg, var(--green), var(--green-deep)); }
 .hero header { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .hero nav { display: flex; gap: 34px; }
 .hero nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9688rem; font-weight: 500; text-decoration: none; }
@@ -91,7 +93,7 @@ form button { margin-top: 29px; }
 .reasons p { margin-top: 8px; font-size: 1rem; color: var(--soft); }
 
 /* Products */
-.shelves { padding: clamp(72px, 9vw, 128px) var(--gutter); }
+.shelves { padding: var(--space) var(--gutter); }
 .shelves h2 { color: var(--green); }
 .tiles { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: clamp(320px, 31vw, 410px); gap: 20px; margin-top: 44px; }
 .tiles article { position: relative; display: flex; align-items: flex-end; border-radius: var(--radius); overflow: hidden; isolation: isolate; color: #fff; background: var(--green); }
@@ -107,7 +109,7 @@ form button { margin-top: 29px; }
 .snacks img { object-position: 20% 60%; }
 
 /* Buyers and sellers */
-.sides { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 0 var(--gutter) clamp(72px, 9vw, 128px); }
+.sides { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 2vw, 28px); padding: var(--space) var(--gutter) calc(var(--space) + var(--sheet)); border-radius: var(--sheet) var(--sheet) 0 0; background: linear-gradient(#e3ead9, #eef0e0); }
 .sides article { display: flex; flex-direction: column; border-radius: var(--radius); overflow: hidden; background: #fff; box-shadow: var(--lift); scroll-margin-top: 28px; }
 .sides img { width: 100%; height: clamp(230px, 26vw, 340px); object-fit: cover; object-position: 30% 20%; }
 .sides article > div { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: clamp(28px, 3.4vw, 46px); }
@@ -120,19 +122,19 @@ form button { margin-top: 29px; }
 #buyers h2 { color: var(--green); }
 
 /* Early access message and sign-up form */
-.join { padding-bottom: clamp(24px, 4vw, 56px); scroll-margin-top: 0; }
+.join { padding-bottom: var(--space); }
 .signup { margin-top: -88px; }
-.table { position: relative; }
+.table { position: relative; margin-top: calc(var(--sheet) * -1); border-radius: var(--sheet); overflow: hidden; }
 .table img { width: 100%; height: clamp(480px, 42vw, 640px); object-fit: cover; object-position: 60% 40%; }
 .table div { position: absolute; inset: 0 auto 0 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 20px; width: 50%; padding: 0 0 80px var(--gutter); }
 .table h2 { max-width: 9em; color: var(--green-deep); }
 .table p { max-width: 24em; color: #2c3a33; font-weight: 500; }
 
-.privacy { display: grid; grid-template-columns: 1fr 1.3fr; gap: 20px 60px; padding: clamp(56px, 6vw, 88px) var(--gutter); }
+.privacy { display: grid; grid-template-columns: 1fr 1.3fr; gap: 20px 60px; margin: 0 var(--gutter); padding: calc(var(--space) * .6) 0 var(--space); border-top: 1px solid var(--line); }
 .privacy h2 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); color: var(--green); }
 .privacy p { color: var(--soft); }
 
-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 44px var(--gutter); background: var(--green-deep); color: var(--cream); }
+footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 52px var(--gutter); border-radius: var(--sheet) var(--sheet) 0 0; background: var(--green-deep); color: var(--cream); }
 footer nav { display: flex; flex-wrap: wrap; gap: 4px 26px; font-size: .9688rem; }
 footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
 
@@ -142,6 +144,10 @@ footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
   .inset { animation-delay: .25s; }
   @keyframes rise { from { opacity: 0; transform: translateY(26px); } }
 }
+/* Sections ease in as they are scrolled to. script.js adds these classes. */
+.waiting { opacity: 0; transform: translateY(34px); }
+.arriving { transition: opacity .8s ease var(--delay, 0s), transform .9s cubic-bezier(.2, .7, .2, 1) var(--delay, 0s); }
+
 @media (max-width: 1080px) {
   form { grid-template-columns: 1fr 1fr; }
   fieldset, form button { grid-column: 1 / -1; }
@@ -153,7 +159,7 @@ footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 760px) {
   body { font-size: 1rem; }
   .hero nav { display: none; }
-  .hero { padding: 20px var(--gutter) 130px; }
+  .hero { padding: 20px var(--gutter) calc(96px + var(--sheet)); }
   .opening, .sides, .privacy { grid-template-columns: minmax(0, 1fr); }
   .pitch p { margin-top: 18px; font-size: 1.0313rem; }
   .pictures { padding: 0 0 20px 30px; }
