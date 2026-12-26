@@ -1,6 +1,6 @@
-# Cropedibles waitlist
+# The Edible Shop waitlist
 
-A one-page waitlist for Cropedibles. It is plain HTML, CSS and JavaScript, so there is nothing to install or build. Sign-ups are saved to a Google Sheet.
+A one-page waitlist for The Edible Shop. It is plain HTML, CSS and JavaScript, so there is nothing to install or build. Sign-ups are saved to a Google Sheet.
 
 ## Look at it locally
 

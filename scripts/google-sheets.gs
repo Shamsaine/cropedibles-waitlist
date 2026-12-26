@@ -1,4 +1,4 @@
-// Saves Cropedibles waitlist sign-ups to the Google Sheet this script belongs to.
+// Saves The Edible Shop waitlist sign-ups to the Google Sheet this script belongs to.
 // Setup steps are in README.md.
 const SHEET = 'Waitlist';
 const HEADINGS = ['Joined', 'Name', 'Email', 'Phone', 'Wants to', 'Sells'];
